@@ -12,7 +12,7 @@
 
 Name:           gstreamer1-plugins-bad-free
 Version:        1.22.12
-Release:        15%{?dist}
+Release:        15%{?dist}.1
 Summary:        GStreamer streaming media framework "bad" plugins
 
 License:        LGPLv2+ and LGPLv2
@@ -59,6 +59,9 @@ Patch:          gstreamer1-plugins-bad-free-1.22.12-CVE-2026-19387.patch
 # https://issues.redhat.com/browse/RHEL-305840
 # https://gitlab.freedesktop.org/gstreamer/gstreamer/-/commit/6df5cf3519c784cf062bb437c75a96c13e6e40c8
 Patch:          gstreamer1-plugins-bad-free-1.22.12-CVE-2026-125707.patch
+# https://issues.redhat.com/browse/RHEL-313487
+# https://gitlab.freedesktop.org/gstreamer/gstreamer/-/commit/ae10b7ffc2cc3a09c1f81b25bbef0adb43ee0a59
+Patch:          gstreamer1-plugins-bad-free-1.22.12-CVE-2026-135217.patch
 
 BuildRequires:  meson >= 0.48.0
 BuildRequires:  gcc-c++
@@ -803,6 +806,9 @@ rm $RPM_BUILD_ROOT%{_bindir}/playout
 
 
 %changelog
+* Fri Dec 11 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 1.22.12-15.1
+- CVE-2026-135217 gstreamer1-plugins-bad-free: gstreamer1-plugins-bad-free: local file disclosure via unvalidated file:// URIs in legacy adaptive streaming demuxer manifest handling
+
 * Thu Nov 12 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 1.22.12-15
 - CVE-2026-125707 gstreamer1-plugins-bad-free: gst-plugins-bad: off-by-one write in MXF demuxer temporal offset table
 
