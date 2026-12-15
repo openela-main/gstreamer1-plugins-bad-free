@@ -14,7 +14,7 @@
 
 Name:           gstreamer1-plugins-bad-free
 Version:        1.16.1
-Release:        10%{?gitcommit:.git%{shortcommit}}%{?dist}
+Release:        11%{?gitcommit:.git%{shortcommit}}%{?dist}
 Summary:        GStreamer streaming media framework "bad" plugins
 
 License:        LGPLv2+ and LGPLv2
@@ -54,6 +54,9 @@ Patch10:        0001-adpcmdec-CVE-2026-19387.patch
 # https://gitlab.freedesktop.org/gstreamer/gstreamer/-/merge_requests/11582
 # https://gitlab.freedesktop.org/gstreamer/gstreamer/-/commit/6df5cf3519c784cf062bb437c75a96c13e6e40c8
 Patch11:        0001-mxfdemux-CVE-2026-125707.patch
+# https://gitlab.freedesktop.org/gstreamer/gstreamer/-/merge_requests/13442
+# https://gitlab.freedesktop.org/gstreamer/gstreamer/-/commit/a5cb0a9264b6a6aadd75c9702763c58a105be692
+Patch12:        0001-adaptivedemux-CVE-2026-135217.patch
 
 BuildRequires:  gstreamer1-devel >= %{version}
 BuildRequires:  gstreamer1-plugins-base-devel >= %{version}
@@ -218,6 +221,7 @@ aren't tested well enough, or the code is not of good enough quality.
 %patch9 -p1
 %patch10 -p1
 %patch11 -p1
+%patch12 -p1
 
 %build
 %configure --disable-silent-rules --disable-fatal-warnings \
@@ -506,6 +510,10 @@ find $RPM_BUILD_ROOT -name '*.la' -exec rm -fv {} ';'
 
 
 %changelog
+* Fri Dec 11 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 1.16.1-11
+- CVE-2026-135217 gstreamer1-plugins-bad-free: gstreamer1-plugins-bad-free: local file disclosure via unvalidated file:// URIs in legacy adaptive streaming demuxer manifest handling
+  Resolves: RHEL-313445
+
 * Thu Nov 12 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 1.16.1-10
 - CVE-2026-125707 gstreamer1-plugins-bad-free: gst-plugins-bad: off-by-one write in MXF demuxer temporal offset table
   Resolves: RHEL-305828
